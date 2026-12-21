@@ -1,6 +1,6 @@
 # THE CAPTAIN'S BITCOIN BANDIT — Public Demo
 
-**The Captain's Bitcoin Bandit, by Richard Dale Medcoff Jr., AARPOTECH**
+**The Captain's Bitcoin Bandit, by AARPOTECH**
 
 A nautical slot machine demo: big lever, three reels,
 two levels (the Harbor, then the Storm). Runs on play
@@ -24,5 +24,5 @@ License** (see `LICENSE`). The full version is offered
 by the inventor for $1 under the same license.
 
 ---
-Inventor: Richard Dale Medcoff Jr., AARPOTECH (est. 2002),
+Inventor: AARPOTECH (est. 2002),
 Lansing, Michigan. Dec 21, 2026.
