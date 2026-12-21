@@ -10,6 +10,13 @@ credits — no real Bitcoin is wagered or paid.
 
 Open `demo_bandit.html` in any browser. Pull the lever.
 
+## Purpose
+
+**For educational purposes.** Buyers and users may do
+with this program whatever they want — learn from it,
+take it apart, build on it. One thing rides along, by
+the inventor's artistic license: the name stays on it.
+
 ## Terms
 
 Demo up for use under the **AARPOTECH Attribution
