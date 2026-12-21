@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The Captain's Bitcoin Bandit — Demo</title>
+<style>
+ body{background:#0b1220;color:#eef;font-family:Georgia,serif;text-align:center;margin:0;padding:24px}
+ h1{color:#f5b942;letter-spacing:1px;margin-bottom:2px}
+ .sub{color:#9fb3c8;margin-top:0}
+ .machine{background:#16233c;border:3px solid #f5b942;border-radius:18px;max-width:520px;margin:18px auto;padding:20px}
+ .level{color:#7fe0a8;font-weight:bold;min-height:1.2em}
+ .reels{display:flex;justify-content:center;gap:12px;margin:14px 0}
+ .reel{background:#fff;color:#111;font-size:52px;width:92px;height:92px;line-height:92px;border-radius:12px}
+ .lever{font-size:20px;background:#c0392b;color:#fff;border:none;border-radius:40px;padding:16px 34px;cursor:pointer;box-shadow:0 5px 0 #7b241c}
+ .lever:active{transform:translateY(4px);box-shadow:0 1px 0 #7b241c}
+ .stats{display:flex;justify-content:space-around;margin-top:14px;color:#ffd97a;font-size:18px}
+ .msg{min-height:1.4em;color:#ffe9a8;font-size:19px}
+ table{margin:10px auto;color:#c8d4e4;font-size:15px;border-collapse:collapse}
+ td{padding:2px 10px}
+ .foot{color:#8fa3ba;font-size:13px;margin-top:18px}
+</style></head><body>
+<h1>⚓ THE CAPTAIN'S BITCOIN BANDIT ⚓</h1>
+<p class="sub">A demo by Richard Dale Medcoff Jr., AARPOTECH — play credits only. No real Bitcoin is wagered or paid.</p>
+<div class="machine">
+ <div class="level" id="level">LEVEL 1 — THE HARBOR</div>
+ <div class="reels"><div class="reel" id="r0">⚓</div><div class="reel" id="r1">₿</div><div class="reel" id="r2">🚢</div></div>
+ <div class="msg" id="msg">Pull the lever, sailor.</div>
+ <button class="lever" id="lever">🔴 PULL THE LEVER</button>
+ <div class="stats"><span>Credits: <b id="credits">1000</b> sats</span><span>Bet: 25</span><span>Pulls: <b id="pulls">0</b></span></div>
+</div>
+<table>
+<tr><td>₿ ₿ ₿</td><td>1000</td><td>7 7 7</td><td>500</td><td>🚢 🚢 🚢</td><td>300</td></tr>
+<tr><td>⚓ ⚓ ⚓</td><td>200</td><td>💎 💎 💎</td><td>150</td><td>☸ ☸ ☸</td><td>100</td><td>any pair</td><td>30</td></tr>
+</table>
+<p class="foot">Level 2 — THE STORM — unlocks at 25 pulls: every prize doubles, and every 10th pull rides free.<br>
+Demo up for use under the AARPOTECH Attribution License. The Captain's Bitcoin Bandit, by Richard Dale Medcoff Jr., AARPOTECH.</p>
+<script>
+const SYMS=["⚓","🚢","☸","₿","7","💎","🍒"];
+const PAY={"₿":1000,"7":500,"🚢":300,"⚓":200,"💎":150,"☸":100,"🍒":50};
+let credits=1000,pulls=0,freeRide=false;
+const $=id=>document.getElementById(id);
+$("lever").onclick=()=>{
+  if(!freeRide){ if(credits<25){$("msg").textContent="Out of credits — the Captain refills you.";credits=1000;} else credits-=25; }
+  freeRide=false; pulls++;
+  const L2=pulls>=25, mult=L2?2:1;
+  $("level").textContent=L2?"LEVEL 2 — THE STORM 🌩️ (prizes doubled)":"LEVEL 1 — THE HARBOR";
+  let n=0; const spin=setInterval(()=>{ for(let i=0;i<3;i++)$("r"+i).textContent=SYMS[Math.floor(Math.random()*SYMS.length)]; if(++n>9){clearInterval(spin);settle(mult,L2);} },70);
+  $("pulls").textContent=pulls;
+  function settle(mult,L2){
+    const a=$("r0").textContent,b=$("r1").textContent,c=$("r2").textContent; let win=0;
+    if(a===b&&b===c)win=PAY[a]; else if(a===b||b===c||a===c)win=30;
+    win*=mult; credits+=win;
+    if(L2&&pulls%10===0){freeRide=true;$("msg").textContent="⚡ STORM RIDE — next pull is FREE!";}
+    else $("msg").textContent=win?("🎉 The Captain pays "+win+" sats!"):"The sea keeps this one. Pull again.";
+    $("credits").textContent=credits;
+  }
+};
+</script></body></html>
